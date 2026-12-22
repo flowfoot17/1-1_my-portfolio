@@ -803,7 +803,7 @@ button {
 ```javascript
 "use strict";
 
-const GITHUB_USERNAME = "YOUR_GITHUB_USERNAME";
+const GITHUB_USERNAME = "flowfoot17";
 const GITHUB_API_URL =
   `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`;
 
@@ -860,7 +860,7 @@ const loadRepositories = async () => {
   const retryButton = document.querySelector("#github-retry");
   const container = document.querySelector("#projects-grid");
 
-  if (GITHUB_USERNAME === "YOUR_GITHUB_USERNAME") {
+  if (GITHUB_USERNAME === "flowfoot17") {
     setApiStatus("github.js에서 본인의 GitHub 아이디를 입력해 주세요.", "error");
     if (retryButton) retryButton.hidden = true;
     return;
@@ -900,7 +900,7 @@ const initializeGitHub = () => {
   retryButton?.addEventListener("click", loadRepositories);
 
   const profileLink = document.querySelector("#github-profile-link");
-  if (profileLink && GITHUB_USERNAME !== "YOUR_GITHUB_USERNAME") {
+  if (profileLink && GITHUB_USERNAME !== "flowfoot17") {
     profileLink.href = `https://github.com/${GITHUB_USERNAME}`;
   }
 

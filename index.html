@@ -1,64 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>나의 포트폴리오</title>
-  <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
+  <meta name="description" content="나를 소개하는 개인 포트폴리오 웹사이트">
+  <title>노민호 | Personal Portfolio</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/theme.js" defer></script>
+  <script src="./js/github.js" defer></script>
+  <script src="./js/contact.js" defer></script>
+  <script src="./js/main.js" defer></script>
 </head>
 <body>
-<header>
-    <nav>
-      <a href="#hero" class="logo">홍길동</a>
-      <div class="menu">
-        <a href="#about">소개</a>
-        <a href="#skills">기술</a>
-        <a href="#projects">프로젝트</a>
-        <a href="#contact">연락처</a>
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="페이지 맨 위로">
+          <span class="brand-mark">하루</span>
+          <span class="brand-name">노민호</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="주요 메뉴">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드 전환">☾</button>
+          <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-        <button type="button" id="theme-toggle">다크 모드</button>
-    </nav>
-  </header>
+    </header>
+    
+    <main class="main-content">
+      <section class="hero panel" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">HELLO, I'M 노민호</p>
+          <h1>안녕하세요,<br><span>나는 청년활동가! 열정적인 사람! 입니다.</span></h1>
+          <p class="hero-description">난 열정적인 사람이야. 항상 모든 일에 최선을 다하고 성취하려고 노력하고 있어 그리고 난 항상 포기란 없지 오뚝이 처럼 다시 일어나는 사람이야.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">프로젝트 보기</a>
+            <a class="button button-secondary" href="#contact">연락하기</a>
+          </div>
+        </div>
+        <div class="hero-profile">
+          <img src="./images/profile.jpg" alt="노민호의 프로필 사진">
+          <div class="profile-caption">
+            <strong>노민호</strong>
+            <span>마케팅, 기획, 문화예술, 로컬, 청년정책, 복지, 사회공헌, 도시재생</span>
+          </div>
+        </div>
+      </section>
 
-  <main>
-    <section id="hero">
-      <h1>안녕하세요, 홍길동입니다</h1>
-      <p>웹 개발을 배우고 있습니다</p>
-    </section>
-        <section id="about">
-      <h2>소개</h2>
-      <img src="images/profile-261222.png" alt="홍길동의 프로필 사진">
-      <p>안녕하세요. 웹 개발을 공부하고 있는 홍길동입니다.</p>
-    </section>
-    <section id="skills">
-      <h2>기술</h2>
-      <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-      </ul>
-    </section>
-    <section id="projects"><h2>프로젝트</h2></section>
-        <section id="contact">
-      <h2>연락처</h2>
-      <form id="contact-form">
-        <label for="name">이름</label>
-        <input type="text" id="name" name="name">
+      <div class="dashboard-grid">
+        <div class="content-column">
+          <section class="section panel" id="about">
+            <div class="section-heading">
+              <div><p class="eyebrow">INTRODUCTION</p><h2>About Me</h2></div>
+              <span class="section-index">01</span>
+            </div>
+            <div class="about-layout">
+              <div class="about-text">
+                <h3>나는 청년활동가! 열정적인 사람!</h3>
+                <p>나는 경남에서 주로 활동하고 있는 청년활동가 노민호입니다.</p>
+                <p>김미경 강사님 같은 청년들에게 영감을 줄 수 있는 동기부여가</p>
+              </div>
+              <ul class="about-facts">
+                <li><span>NAME</span><strong>노민호</strong></li>
+                <li><span>INTEREST</span><strong>마케팅, 기획, 문화예술, 로컬, 청년정책, 복지, 사회공헌, 도시재생</strong></li>
+                <li><span>GOAL</span><strong>김미경 강사님 같은 청년들에게 영감을 줄 수 있는 동기부여가</strong></li>
+              </ul>
+            </div>
+          </section>
 
-        <label for="email">이메일</label>
-        <input type="email" id="email" name="email">
+          <section class="section panel reveal" id="skills">
+            <div class="section-heading">
+              <div><p class="eyebrow">WHAT I USE</p><h2>Skills</h2></div>
+              <span class="section-index">02</span>
+            </div>
+            <p class="section-description">배우고 있거나 실제로 사용해 본 기술과 역량을 정리했습니다.</p>
+            <div class="skills-grid" id="skills-grid">
+              <article class="skill-card"><span class="skill-symbol">H</span><h3>HTML5</h3><p>Semantic Markup</p></article>
+              <article class="skill-card"><span class="skill-symbol">C</span><h3>CSS3</h3><p>Layout & Responsive</p></article>
+              <article class="skill-card"><span class="skill-symbol">JS</span><h3>JavaScript</h3><p>DOM & Interaction</p></article>
+              <article class="skill-card"><span class="skill-symbol">G</span><h3>Git / GitHub</h3><p>Version Control</p></article>
+            </div>
+          </section>
 
-        <label for="message">메시지</label>
-        <textarea id="message" name="message"></textarea>
+          <section class="section panel reveal" id="projects">
+            <div class="section-heading">
+              <div><p class="eyebrow">SELECTED WORK</p><h2>Projects</h2></div>
+              <a class="text-link" id="github-profile-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            <p class="section-description">GitHub 공개 저장소를 불러옵니다.</p>
+            <p class="api-status" id="github-status" role="status" aria-live="polite">프로젝트 정보를 준비하고 있습니다.</p>
+            <div class="projects-grid" id="projects-grid"></div>
+            <button class="button button-secondary retry-button" id="github-retry" type="button" hidden>다시 시도</button>
+          </section>
+        </div>
 
-        <button type="submit">보내기</button>
-      </form>
-    </section>
-  </main>
+        <aside class="side-column" aria-label="추가 소개 정보">
+          <section class="panel side-panel">
+            <p class="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>Beyond Code</h2>
+            <p>마케팅, 기획, 문화예술, 로컬, 청년정책, 복지, 사회공헌, 도시재생</p>
+          </section>
+          <section class="panel side-panel">
+            <p class="eyebrow">CURRENT FOCUS</p>
+            <h2>요즘의 관심사</h2>
+            <ul class="focus-list">
+              <li>코딩</li>
+              <li>합창단</li>
+              <li>공모전 도전</li>
+            </ul>
+          </section>
+          <section class="panel side-panel">
+            <p class="eyebrow">MY MOTTO</p>
+            <blockquote>“난 항상 포기란 없지 오뚝이 처럼 다시 일어나는 사람이야.”</blockquote>
+          </section>
+        </aside>
+      </div>
 
-  <footer>
-    <p>© 2026 홍길동</p>
-  </footer>
+      <section class="section panel contact-panel reveal" id="contact">
+        <div class="section-heading">
+          <div><p class="eyebrow">LET'S CONNECT</p><h2>Contact</h2></div>
+          <span class="section-index">03</span>
+        </div>
+        <p class="section-description">프로젝트나 협업에 대해 이야기하고 싶다면 메시지를 남겨주세요.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contact-name">이름</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              <small class="field-error" id="name-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">이메일</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              <small class="field-error" id="email-error"></small>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">메시지</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <small class="field-error" id="message-error"></small>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">메시지 확인하기</button>
+          <p class="form-note">현재 버전은 입력값 검증 데모입니다. 실제 이메일 전송은 STEP 12에서 별도 연동할 수 있습니다.</p>
+        </form>
+      </section>
+      <button class="scroll-top" id="scroll-top" type="button" aria-label="페이지 맨 위로 이동">↑</button>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark">N</span><span class="brand-name">노민호</span></a>
+        <p>© <span id="current-year"></span> 노민호. Built with HTML, CSS & JavaScript.</p>
+        <div class="social-links">
+          <a href="https://github.com/flowfoot17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="mailto:flowfoot17@gmail.com">Email ↗</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

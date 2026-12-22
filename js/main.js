@@ -1,18 +1,32 @@
-const themeButton = document.querySelector('#theme-toggle');
+"use strict";
+const initializeScrollReveal = () => {
+  const targets = document.querySelectorAll(".reveal");
 
-// 화면에 테마 적용
-const renderTheme = (theme) => {
-  document.documentElement.dataset.theme = theme;
-  themeButton.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((target) => target.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  targets.forEach((target) => observer.observe(target));
 };
+document.addEventListener("DOMContentLoaded", () => {
+  initializeNavigation();
+  initializeTheme();
+  initializeGitHub();
+  initializeContactForm();
+  initializeScrollReveal();
 
-// 저장해 둔 테마 불러오기
-renderTheme(localStorage.getItem('theme') || 'light');
-
-// 버튼을 누르면 테마 바꾸고 저장
-themeButton.addEventListener('click', () => {
-  const isDark = document.documentElement.dataset.theme === 'dark';
-  const nextTheme = isDark ? 'light' : 'dark';
-  renderTheme(nextTheme);
-  localStorage.setItem('theme', nextTheme);
+  const year = document.querySelector("#current-year");
+  if (year) {
+    year.textContent = String(new Date().getFullYear());
+  }
 });
